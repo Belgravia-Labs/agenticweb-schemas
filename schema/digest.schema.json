@@ -1,8 +1,8 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://agenticweb.wiki/schema/digest.schema.json",
-  "title": "agenticweb.wiki daily digest",
-  "description": "One day's digest: written items, each citing the sources it rests on, plus the day's measured stats. Written by the engine's `daily` command; served at /digest/<date>/index.json and by the MCP tool digest(date).",
+  "title": "agenticweb.wiki digest",
+  "description": "Dated agentic-web digest: curated items citing verified primary or reported sources, plus optional historical readiness panel snapshots on v1 archives. Served at /digest/<date>/index.json and by the MCP tool digest(date).",
   "type": "object",
   "additionalProperties": false,
   "required": ["version", "date", "url", "generated_at", "window", "headline", "lede", "items", "stats", "record_changes", "method", "license"],

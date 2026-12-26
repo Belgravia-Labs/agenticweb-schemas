@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "wiki.agenticweb/probe",
-  "title": "Agentic Web Wiki — standards reference, probe, validate, template",
-  "description": "Look up 132 agentic-web standards, live-probe any domain, validate manifests, generate boilerplate.",
+  "name": "wiki.agenticweb/data",
+  "title": "Agentic Web Wiki — MCP v2 data modules, MiniSearch & offline validator",
+  "description": "Query compiled agentic-web modules, search via MiniSearch, and validate manifests offline.",
   "version": "1.3.0",
   "websiteUrl": "https://agenticweb.wiki",
   "repository": {
@@ -17,21 +17,16 @@
   ],
   "_meta": {
     "io.modelcontextprotocol.registry/publisher-provided": {
-      "license": "MIT",
+      "license": "CC-BY-4.0 AND MIT",
+      "data_license": "CC-BY-4.0",
+      "code_license": "MIT",
       "tools": [
-        "define",
-        "get",
-        "compare",
-        "search",
-        "instances",
-        "has",
-        "probe",
-        "changes",
-        "stale",
-        "validate_manifest",
-        "template",
-        "ask",
-        "digest"
+        "list_modules",
+        "query_module",
+        "get_record",
+        "compare_records",
+        "search_wiki",
+        "validate_manifest"
       ]
     }
   }

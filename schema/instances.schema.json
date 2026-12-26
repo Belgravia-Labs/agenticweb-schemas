@@ -3,7 +3,7 @@
   "type": "array",
   "items": {
     "type": "object",
-    "required": ["id", "name", "url", "type", "implements", "org_id", "archetypes", "implementations", "observed", "date_basis", "source", "note"],
+    "required": ["id", "name", "url", "type", "implements", "org_id", "archetypes", "implementations", "observed", "date_basis", "source", "note", "trust_tier"],
     "additionalProperties": false,
     "properties": {
       "id": { "type": "string", "pattern": "^[a-z0-9-]+$" },
@@ -90,7 +90,7 @@
       "source": { "type": "string", "pattern": "^https://" },
       "note": { "type": "string" },
       "intake": { "type": "string", "enum": ["organic", "requested", "registry_sync"] },
-      "trust_tier": { "type": "string", "enum": ["trusted_curated", "probed_verified", "claimed_verified", "quarantine_pending"] },
+      "trust_tier": { "type": "string", "enum": ["trusted_curated", "probed_verified"] },
       "claim_status": { "type": "string", "enum": ["unclaimed", "pending", "verified"] },
       "featured_until": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" }
     }

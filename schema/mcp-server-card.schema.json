@@ -25,22 +25,24 @@
     "description": {
       "type": "string",
       "minLength": 1,
-      "description": "Human-readable explanation of what the server does."
+      "maxLength": 100,
+      "description": "Human-readable explanation of what the server does (max 100 characters per SEP-2127)."
     },
     "title": {
       "type": "string",
       "minLength": 1,
-      "description": "Optional display name."
+      "maxLength": 100,
+      "description": "Optional display name (max 100 characters per SEP-2127)."
     },
     "websiteUrl": {
       "type": "string",
-      "format": "uri",
-      "description": "Optional homepage or project URL."
+      "pattern": "^https://",
+      "description": "Optional HTTPS homepage or project URL."
     },
     "documentationUrl": {
       "type": "string",
-      "format": "uri",
-      "description": "Optional documentation URL."
+      "pattern": "^https://",
+      "description": "Optional HTTPS documentation URL."
     },
     "icons": {
       "type": "array",
@@ -50,7 +52,7 @@
         "additionalProperties": true,
         "required": ["src"],
         "properties": {
-          "src": { "type": "string", "minLength": 1 },
+          "src": { "type": "string", "minLength": 1, "pattern": "^https://" },
           "mimeType": { "type": "string" },
           "sizes": { "type": "array", "items": { "type": "string" } },
           "theme": { "type": "string", "enum": ["light", "dark"] }
@@ -65,26 +67,12 @@
         "additionalProperties": true,
         "required": ["type", "url"],
         "properties": {
-          "type": { "type": "string", "minLength": 1 },
-          "url": { "type": "string", "minLength": 1 },
+          "type": { "type": "string", "enum": ["streamable-http", "sse"] },
+          "url": { "type": "string", "minLength": 1, "pattern": "^(https://|\\{[A-Za-z_][A-Za-z0-9_]*\\})" },
           "supportedProtocolVersions": {
             "type": "array",
             "items": { "type": "string" }
           }
-        }
-      }
-    },
-    "packages": {
-      "type": "array",
-      "description": "Optional installable package coordinates (registry server.json shape).",
-      "items": {
-        "type": "object",
-        "additionalProperties": true,
-        "properties": {
-          "registryType": { "type": "string" },
-          "identifier": { "type": "string" },
-          "version": { "type": "string" },
-          "transport": { "type": "object", "additionalProperties": true }
         }
       }
     },
